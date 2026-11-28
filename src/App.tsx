@@ -1,7 +1,6 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 import {
   ArrowDown,
-  ArrowRight,
   ArrowUpRight,
   Braces,
   Download,
@@ -9,9 +8,9 @@ import {
   Menu,
   Radio,
   ShieldCheck,
-  Workflow,
   X,
 } from 'lucide-react'
+import terminalProfile from './assets/terminal-profile.webp'
 import { experience, projects, toolkit } from './portfolio'
 import './App.css'
 
@@ -89,29 +88,13 @@ function App() {
             </div>
           </div>
 
-          <aside className="system-map" aria-labelledby="map-title">
-            <h2 id="map-title"><Workflow size={18} aria-hidden="true" /> Project data flows</h2>
-            <ul>
-              {projects.map((project) => (
-                <li key={project.id}>
-                  <a href={`#${project.id}`}>
-                    <div className={`flow-label ${project.id}`}>
-                      <span>{project.name}</span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </div>
-                    <div className="flow-path">
-                      {project.flow.map((step, index) => (
-                        <Fragment key={step}>
-                          {index > 0 && <ArrowRight size={15} aria-hidden="true" />}
-                          <span>{step}</span>
-                        </Fragment>
-                      ))}
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </aside>
+          <img
+            className="terminal-profile"
+            src={terminalProfile}
+            width={1448}
+            height={1086}
+            alt="Terminal profile for Shanmugasundaram M, a full-stack and backend developer and final-year B.Tech student at Chennai Institute of Technology. Languages include Python, Rust, and TypeScript."
+          />
         </section>
 
         <section className="work-section section shell" id="work" aria-labelledby="work-title">

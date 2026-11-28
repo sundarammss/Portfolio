@@ -5,7 +5,6 @@ export const projects = [
     category: 'Survey operations & data privacy',
     description: 'A final-year project for designing surveys, collecting interviews in the field, and reviewing data quality before release.',
     repository: 'https://github.com/sundarammss/SurveyGuard',
-    flow: ['Interview', 'FastAPI', 'Celery'],
     highlights: [
       {
         title: 'Offline interviews and public links',
@@ -28,7 +27,6 @@ export const projects = [
     category: 'Academic intelligence',
     description: 'An academic platform for identifying where students may need support and finding relevant passages in course materials.',
     repository: 'https://github.com/sundarammss/AI-OS',
-    flow: ['Study materials', 'Celery', 'ChromaDB'],
     highlights: [
       {
         title: 'Explainable exam risk',
@@ -51,7 +49,6 @@ export const projects = [
     category: 'Live video & realtime chat',
     description: 'A broadcasting platform with a host studio, a viewer experience, and moderated chatrooms.',
     repository: 'https://github.com/sundarammss/StreamChat',
-    flow: ['Chat client', 'Room actor', 'PostgreSQL'],
     highlights: [
       {
         title: 'LiveKit media and broadcast lifecycle',
