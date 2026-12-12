@@ -2,15 +2,14 @@ import { useState } from 'react'
 import {
   ArrowDown,
   ArrowUpRight,
-  Braces,
+  Plus,
   Download,
-  GraduationCap,
+  Mail,
   Menu,
-  Radio,
-  ShieldCheck,
+
   X,
 } from 'lucide-react'
-import terminalProfile from './assets/terminal-profile.webp'
+import Sculpture from './Sculpture'
 import { experience, projects, toolkit } from './portfolio'
 import './App.css'
 
@@ -18,11 +17,6 @@ const resume = `${import.meta.env.BASE_URL}resume-pdf/Resume-18.pdf`
 const email = 'shanmugasundaramm13@gmail.com'
 const github = 'https://github.com/sundarammss'
 const linkedin = 'https://www.linkedin.com/in/shanmugasundaram-m-5741012b4'
-const projectIcons = {
-  surveyguard: ShieldCheck,
-  'ai-os': GraduationCap,
-  streamchat: Radio,
-}
 const navigation = [
   { label: 'Work', href: '#work' },
   { label: 'Toolkit', href: '#toolkit' },
@@ -49,7 +43,7 @@ function App() {
           }}
         >
           <a className="brand" href="#top" onClick={closeMenu} aria-label="Portfolio home">
-            <Braces size={21} aria-hidden="true" />
+            <img src="/favicon.svg" width="32" height="32" alt="" />
             <span>MSS</span>
           </a>
           <button
@@ -76,45 +70,36 @@ function App() {
       <main id="main">
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <p className="eyebrow"><span className="accent-mark" /> Full-stack & backend developer</p>
-            <h1 id="hero-title">Shanmuga<wbr />sundaram <span>M</span></h1>
+            <p className="intro"><span />Hi, I’m Shanmugasundaram M</p>
+            <h1 id="hero-title">Full-stack<br />Developer<span>.</span></h1>
             <p className="hero-description">
-              I build web applications, real-time services, and data workflows with React, Python, and Rust.
-              I’m a final-year B.Tech student at Chennai Institute of Technology.
+              I build web apps, real-time services, and data pipelines with React, Python, and Rust. Based in Chennai, India.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#work">View projects <ArrowDown size={17} aria-hidden="true" /></a>
-              <a className="button button-secondary" href={resume} download>Download résumé <Download size={17} aria-hidden="true" /></a>
+              <a className="button primary" href="#work">View projects <ArrowDown size={18} /></a>
+              <a className="button" href="#contact">Get in touch <Mail size={17} /></a>
             </div>
           </div>
-
-          <img
-            className="terminal-profile"
-            src={terminalProfile}
-            width={1448}
-            height={1086}
-            alt="Terminal profile for Shanmugasundaram M, a full-stack and backend developer and final-year B.Tech student at Chennai Institute of Technology. Languages include Python, Rust, and TypeScript."
-          />
+          <Sculpture />
         </section>
 
-        <section className="work-section section shell" id="work" aria-labelledby="work-title">
-          <div className="section-heading"><h2 id="work-title">Selected projects</h2></div>
+        <section className="section shell" id="work" aria-labelledby="work-title">
+          <div className="work-heading">
+            <h2 id="work-title">Selected projects</h2>
+            <a href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={17}/></a>
+          </div>
           <div className="projects">
-            {projects.map((project) => {
-              const Icon = projectIcons[project.id]
-              return (
-                <article className={`project-card ${project.id}`} id={project.id} key={project.id} aria-labelledby={`${project.id}-title`}>
-                  <div className="project-header">
-                    <div className="project-icon"><Icon size={23} strokeWidth={1.7} aria-hidden="true" /></div>
-                    <a className="source-link" href={project.repository} target="_blank" rel="noreferrer" aria-label={`${project.name} source on GitHub`}>
-                      Source <ArrowUpRight size={15} aria-hidden="true" />
-                    </a>
-                  </div>
-                  <header className="project-intro">
-                    <p className="eyebrow">{project.category}</p>
-                    <h3 id={`${project.id}-title`}>{project.name}</h3>
+            {projects.map(project => (
+              <article className={project.id} id={project.id} key={project.id}>
+                <details>
+                  <summary>
+                    <div className="cover" aria-hidden="true">
+                      {Array.from({length: 24}, (_, i) => <i key={i} style={{'--i': i} as React.CSSProperties} />)}
+                    </div>
+                    <h3>{project.name} <Plus size={24}/></h3>
                     <p>{project.description}</p>
-                  </header>
+                  </summary>
+                  <p className="category">{project.category}</p>
                   <dl className="implementation">
                     {project.highlights.map(({ title, detail }) => (
                       <div key={title}>
@@ -126,9 +111,10 @@ function App() {
                   <ul className="stack" aria-label={`${project.name} technology stack`}>
                     {project.stack.map((tool) => <li key={tool}>{tool}</li>)}
                   </ul>
-                </article>
-              )
-            })}
+                </details>
+                <a className="source" href={project.repository} target="_blank" rel="noreferrer">Source code <ArrowUpRight size={16}/></a>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -149,6 +135,7 @@ function App() {
         <section className="about-section section shell" id="about" aria-labelledby="about-title">
           <div className="about-profile">
             <h2 id="about-title">About me</h2>
+            <a className="source" href={resume} download>Download résumé <Download size={16} /></a>
             <div className="education">
               <h3>B.Tech, Computer Science and Business Systems</h3>
               <p>Chennai Institute of Technology</p>
